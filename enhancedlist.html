@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enhanced Form — enhanced-form.html</title>
+  <meta name="description" content="An accessible, semantic HTML5 page demonstrating a complete form with validation, lists, tables and media.">
+</head>
+<body>
+  <header>
+    <h1>Enhanced Form Example</h1>
+    <p>A semantic, accessible HTML5 page that includes lists, tables, media and a complete form demonstrating modern form attributes and validation.</p>
+    <nav aria-label="Primary navigation">
+      <ul>
+        <li><a href="#form">Go to Form</a></li>
+        <li><a href="#resources">Resources</a></li>
+        <li><a href="#summary">Summary</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="form" aria-labelledby="form-heading">
+      <h2 id="form-heading">Registration & Feedback Form</h2>
+      <p>This form demonstrates a wide variety of HTML5 input types, attributes and validation mechanisms.</p>
+
+      <form action="/submit" method="post" enctype="multipart/form-data" novalidate>
+        <fieldset>
+          <legend>Contact information</legend>
+          <label for="fullname" class="required">Full name</label>
+          <input id="fullname" name="fullname" type="text" placeholder="Jane Doe" autocomplete="name" required minlength="2" maxlength="80">
+
+          <label for="email" class="required">Email</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+
+          <label for="phone">Phone number</label>
+          <input id="phone" name="phone" type="tel" placeholder="+254 712 345678" pattern="^\+?[0-9\s\-()]{7,}$" autocomplete="tel">
+
+          <label for="website">Website</label>
+          <input id="website" name="website" type="url" placeholder="https://example.com" autocomplete="url">
+        </fieldset>
+
+        <fieldset>
+          <legend>Preferences</legend>
+          <label for="age">Age</label>
+          <input id="age" name="age" type="number" min="13" max="120" step="1" placeholder="18" required>
+
+          <label for="fav-color">Favorite color</label>
+          <input id="fav-color" name="fav_color" type="color" value="#0066cc">
+
+          <label for="satisfaction">Satisfaction</label>
+          <input id="satisfaction" name="satisfaction" type="range" min="0" max="10" step="1" value="7">
+
+          <label for="contact-time">Preferred contact time</label>
+          <input id="contact-time" name="contact_time" type="time" value="14:00">
+
+          <label for="available">Next available date</label>
+          <input id="available" name="available" type="date" required>
+        </fieldset>
+
+        <fieldset>
+          <legend>Account</legend>
+          <label for="username" class="required">Username</label>
+          <input id="username" name="username" type="text" placeholder="unique_user" autocomplete="username" required pattern="^[A-Za-z0-9_\-]{3,20}$">
+
+          <label for="password" class="required">Password</label>
+          <input id="password" name="password" type="password" minlength="8" autocomplete="new-password" placeholder="At least 8 characters" required>
+
+          <label for="confirm" class="required">Confirm password</label>
+          <input id="confirm" name="confirm" type="password" minlength="8" placeholder="Re-type password" required>
+        </fieldset>
+
+        <fieldset>
+          <legend>Options & Consents</legend>
+          <label>Subscription</label>
+          <select name="plan" id="plan" autocomplete="off">
+            <option value="free">Free</option>
+            <option value="pro">Pro — Monthly</option>
+            <option value="enterprise">Enterprise</option>
+          </select>
+
+          <label class="required">Topics of interest</label>
+          <label><input type="checkbox" name="topics" value="news"> News</label>
+          <label><input type="checkbox" name="topics" value="updates"> Product updates</label>
+          <label><input type="checkbox" name="topics" value="offers"> Offers</label>
+
+          <p>Contact preference</p>
+          <label><input type="radio" name="contact_method" value="email" checked> Email</label>
+          <label><input type="radio" name="contact_method" value="phone"> Phone</label>
+
+          <label for="bio">Short bio (readonly)</label>
+          <textarea id="bio" name="bio" rows="3" readonly>Auto-generated short bio — edit disabled.</textarea>
+        </fieldset>
+
+        <fieldset>
+          <legend>Attachments</legend>
+          <label for="avatar">Profile photo (JPEG or PNG)</label>
+          <input id="avatar" name="avatar" type="file" accept="image/png, image/jpeg" multiple>
+
+          <label for="resume">Upload resume (PDF)</label>
+          <input id="resume" name="resume" type="file" accept="application/pdf" required>
+        </fieldset>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="6" placeholder="Tell us about your experience..." required minlength="10"></textarea>
+
+        <div>
+          <button type="reset">Reset</button>
+          <button type="submit">Submit</button>
+        </div>
+      </form>
+    </section>
+
+    <aside id="resources">
+      <h2>Resources & Preview</h2>
+      <h3>Ordered list of features</h3>
+      <ol>
+        <li>Semantic layout</li>
+        <li>Fieldsets & legends</li>
+        <li>HTML5 input types</li>
+        <li>ARIA labels</li>
+      </ol>
+
+      <h3>Sample data table</h3>
+      <table>
+        <caption>Sample plan comparison</caption>
+        <thead>
+          <tr><th>Plan</th><th>Price</th><th>Storage</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Free</td><td>$0</td><td>1 GB</td></tr>
+          <tr><td>Pro</td><td>$9/mo</td><td>50 GB</td></tr>
+          <tr><td>Enterprise</td><td>Contact us</td><td>Unlimited</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Inline media</h3>
+      <figure>
+        <svg role="img" aria-label="Decorative illustration" width="320" height="180" viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+          <rect width="100%" height="100%" fill="#eef4ff" rx="12"></rect>
+          <g transform="translate(20,20)" fill="#2b6cb0">
+            <circle cx="40" cy="40" r="28"></circle>
+            <rect x="90" y="18" width="140" height="44" rx="8"></rect>
+            <text x="100" y="48" font-size="14" fill="#fff">Enhanced Form</text>
+          </g>
+        </svg>
+        <figcaption>Illustration — no external image required.</figcaption>
+      </figure>
+
+      <h3>Multimedia</h3>
+      <video controls width="320" aria-label="Demo video">
+        Your browser does not support the video element.
+      </video>
+
+      <h3>Unordered list — quick links</h3>
+      <ul>
+        <li><a href="#form">Jump to form</a></li>
+        <li><a href="#summary">Summary</a></li>
+      </ul>
+    </aside>
+  </main>
+
+  <section id="summary">
+    <h2>Accessibility & Validation Notes</h2>
+    <ul>
+      <li>Required fields marked with *</li>
+      <li>Pattern, minlength, maxlength, min, max, type and accept attributes ensure client-side validation</li>
+      <li>Fieldsets, legends and labels improve semantics</li>
+      <li>Use server-side validation too</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>&copy; <time datetime="2025-08-11">2025</time> Enhanced Form Demo</p>
+  </footer>
+</body>
+</html>
